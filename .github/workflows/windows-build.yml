@@ -16,7 +16,7 @@ jobs:
       id: cache-nsis-restore
       uses: actions/cache@v6
       with:
-        path: nsis
+        path: nsis-3.13.zip
         key: nsis-3.13
         
     - name: Download NSIS
@@ -28,7 +28,7 @@ jobs:
       uses: actions/cache/save@v6
       with:
         path: nsis-3.13.zip
-        key: ${{ steps.cache-nsis-restore.outputs.cache-primary-key }}
+        key: nsis-3.13
         
     - name: Extract NSIS
       run: |
