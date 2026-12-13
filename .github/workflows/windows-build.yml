@@ -15,7 +15,7 @@ jobs:
 
     - name: Download NSIS
       run: |
-         Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.13.zip?viasf=1 -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
+         Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip?viasf=1 -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
          Expand-Archive .\nsis-3.13.zip -DestinationPath .\
          .\nsis-3.13\makensis.exe /VERSION
 
