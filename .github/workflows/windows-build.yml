@@ -8,21 +8,16 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest
+    runs-on: windows-2022
     steps:
     - uses: actions/checkout@v6
-    
-    - name: Web Request
-      run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip?viasf=1 -OutFile .\nsis-3.11.zip
-    - name: list
-      run: ls
-    - name: Extract
-      run: Expand-Archive .\nsis-3.11.zip -DestinationPath .\
+  
     - name: Run NSIS
-      run: |
-        ls .\nsis-3.11
-        .\nsis-3.11\makensis.exe /VERSION
-        ls
+      run: makensis.exe /VERSION
+        
+    - name: locate NSIS
+      run: Get-Command makensis.exe
+
 
     - name: Archive README
       uses: actions/upload-artifact@v4
