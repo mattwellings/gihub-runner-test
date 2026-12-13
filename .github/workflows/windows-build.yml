@@ -12,10 +12,26 @@ jobs:
     steps:
     - uses: actions/checkout@v6
 
-
+    - name: Restore NSIS
+      id: cache-nsis-restore
+      uses: actions/cache@v6
+      with:
+        path: nsis
+        keys: nsis-3.13
+        
     - name: Download NSIS
+      if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
+      run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip?viasf=1 -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
+
+    - name: Save NSIS
+      id: cache-nsis-save
+      uses: actions/cache/save@v6
+      with:
+        path: nsis-3.13.zip
+        key: ${{ steps.cache-nsis-restore.outputs.cache-primary-key }}
+        
+    - name: Extract NSIS
       run: |
-         Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip?viasf=1 -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
          Expand-Archive .\nsis-3.13.zip -DestinationPath .\
          .\nsis-3.13\makensis.exe /VERSION
 
