@@ -19,7 +19,7 @@ jobs:
       run: Get-Command makensis.exe
 
     - name: list files in Program Files
-      run: ls "C:\Program Files (x86)\NSIS\"
+      run: ls "C:\Program Files (x86)\"
 
 
     - name: Archive README
