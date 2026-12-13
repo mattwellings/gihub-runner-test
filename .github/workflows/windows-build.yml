@@ -12,11 +12,11 @@ jobs:
     steps:
     - uses: actions/checkout@v6
   
-    - name: Run NSIS
-      run: makensis.exe /VERSION
+    # - name: Run NSIS
+    #   run: makensis.exe /VERSION
         
-    - name: locate NSIS
-      run: Get-Command makensis.exe
+    # - name: locate NSIS
+    #   run: Get-Command makensis.exe
 
     - name: list files in Program Files
       run: ls "C:\Program Files (x86)\"
