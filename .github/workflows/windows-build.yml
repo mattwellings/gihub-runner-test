@@ -14,6 +14,8 @@ jobs:
     
     - name: Web Request
       run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.11/nsis-3.11.zip?viasf=1 -OutFile .\nsis-3.11.zip
+    - name: list
+      run: ls
     - name: Extract
       run: Expand-Archive .\nsis-3.11.zip -DestinationPath .\
     - name: Run NSIS
