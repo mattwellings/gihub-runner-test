@@ -37,9 +37,8 @@ jobs:
          Expand-Archive .\nsis-3.13.zip -DestinationPath .\
          .\nsis-3.13\makensis.exe /VERSION
 
-
     - name: Archive README
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
        name: binary
        path: README.md
