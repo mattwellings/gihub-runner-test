@@ -22,7 +22,7 @@ jobs:
         
     - name: Download NSIS
       if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
-      run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip?viasf=1 -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
+      run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
 
     - name: Save NSIS
       if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
