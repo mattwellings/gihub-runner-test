@@ -24,13 +24,13 @@ jobs:
       if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
       run: Invoke-WebRequest https://sf-west-interserver-1.dl.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip -UserAgent "GutHub runner test" -OutFile .\nsis-3.13.zip
 
-    - name: Save NSIS
-      if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
-      id: cache-nsis-save
-      uses: actions/cache/save@v6
-      with:
-        path: nsis-3.13.zip
-        key: nsis-3.13
+#    - name: Save NSIS
+#      if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
+#      id: cache-nsis-save
+#      uses: actions/cache/save@v6
+#      with:
+#        path: nsis-3.13.zip
+#        key: nsis-3.13
         
     - name: Extract NSIS
       run: |
