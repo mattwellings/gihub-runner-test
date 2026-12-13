@@ -17,7 +17,7 @@ jobs:
       uses: actions/cache@v6
       with:
         path: nsis
-        keys: nsis-3.13
+        key: nsis-3.13
         
     - name: Download NSIS
       if: steps.cache-nsis-restore.outputs.cache-hit != 'true'
